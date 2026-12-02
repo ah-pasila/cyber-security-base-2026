@@ -1,8 +1,13 @@
-from django.shortcuts import render
-from django.http import HttpResponse
+from django.shortcuts import get_object_or_404, render
+from .models import Route
 
 # Create your views here.
 
 def index(request):
-    return HttpResponse("Hello, world. You're at the routes index.")
+    route_list = Route.objects.order_by("route_name")[:5]
+    context = {"route_list": route_list}
+    return render(request, "routes/index.html", context)
 
+def routeinfo(request, id):
+    route = get_object_or_404(Route, pk=id)
+    return render(request, "routes/route_description.html", {"route": route})
