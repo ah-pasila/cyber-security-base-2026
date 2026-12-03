@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="FI">
+
+<head>
+    {% load static %} 
+    <link rel="stylesheet" href="{% static 'routes/style.css' %}">
+    <meta charset="utf-8" />
+    <title>Login for Running routes 2</title>
+  </head>
+  <body>
+    <p>Login page</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+    <button type="submit">Login</button>
+    </form>
+
+  </body>
+</html>

@@ -1,8 +1,8 @@
 from django.urls import path
 
-from . import views
+from .views import homePageView
 
 urlpatterns = [
-    path("", views.index, name="index"),
-    path("<int:id>/", views.routeinfo, name="routeinfo"),
+    path('', homePageView, name='home'),
+#    path("<int:id>/", routeinfoView, name='routeinfo'),
 ]

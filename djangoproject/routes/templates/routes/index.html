@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="FI">
+
   <head>
+    {% load static %} 
+    <link rel="stylesheet" href="{% static 'routes/style.css' %}">
     <meta charset="utf-8" />
     <title>Running routes version 2</title>
   </head>
@@ -12,6 +15,10 @@
         <li><a href="/routes/{{ id }}/"></a></li>
     {% endfor %}
     </ul>
+
+    <form action='logout/' method="post">
+      <input type="submit" value="Logout"/>
+    </form>
 
   </body>
 </html>
