@@ -9,7 +9,7 @@ from django.http import HttpResponse
 def addView(request):
 	if request.method == 'POST' and request.session._session:
 		givenroutename = request.POST.get('givenroutename')
-		givendescription = request.POST.get('givendecsription')
+		givendescription = request.POST.get('givendescription')
 		givenlength = request.POST.get('givenlength')
 		Route.objects.create(creator_id=request.user, routename=givenroutename, routedescription=givendescription, routelength=givenlength)
 		return redirect('/')
@@ -17,5 +17,11 @@ def addView(request):
 		return redirect('/')
 
 def homePageView(request):
-	routes=Route.objects.all()[5:]
+	routes=Route.objects.all()
 	return render(request, 'routes/index.html', {'routes': routes})
+
+def routeInfoView(request):
+	routes = Route.objects.all()
+	context = {"routeinfo": routes}
+	page_url="routeinfo.html"
+	return render(request, page_url, context)
