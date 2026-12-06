@@ -5,18 +5,30 @@
     {% load static %} 
     <link rel="stylesheet" href="{% static 'routes/style.css' %}">
     <meta charset="utf-8" />
-    <title>Running routes version 2</title>
+    <title>Running routes</title>
   </head>
   <body>
-    <p>Welcome</p>
+    <h1>Welcome</h1>
+    <p>This app is used to save and share info on great running routes.</p>
+    <h2>Add a new running route</h2>
+    <form action='add/' method="POST">
+      {% csrf_token %}
+      <input type="text" name="givenroutename"/><br/>
+      <input type="submit" value="Send"/>
+    </form>
+
+    <h2>Added running routes</h2>
 
     <ul>
-    {% for route in route_list %}
-        <li><a href="/routes/{{ id }}/"></a></li>
+    {% for route in routes %}
+        <li>{{ route.routename }}
+        </li>
     {% endfor %}
     </ul>
 
-    <form action='logout/' method="post">
+    <h2>Leave app</h2>
+    <form action='logout/' method="POST">
+      {% csrf_token %}
       <input type="submit" value="Logout"/>
     </form>
 

@@ -4,7 +4,7 @@ from django.contrib.auth.models import User
 # Create your models here.
 
 class Route(models.Model):
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
-    route_name = models.CharField(max_length=100)
-    route_description =  models.CharField(max_length=200)
-    route_length = models.IntegerField(default=0)
+    creator_id = models.ForeignKey(User, on_delete=models.CASCADE)
+    routename = models.CharField(max_length=100)
+    routedescription =  models.CharField(max_length=200)
+    routelength = models.IntegerField(default=0)

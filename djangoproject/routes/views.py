@@ -1,22 +1,17 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.models import User
 from .models import Route
+from django.http import HttpResponse
 
 # Create your views here.
 
+def addView(request):
+	if request.method == 'POST':
+		givenroutename = request.POST.get('givenroutename')
+		Route.objects.create(creator_id=request.user, routename=givenroutename)
+	return redirect('/')
+
 def homePageView(request):
-	return render(request, 'routes/index.html')
-
-
-#def routeinfo(request, id):
-#    route = get_object_or_404(Route, pk=id)
-#    return render(request, "routes/route_description.html", {"route": route})
-
-#
-#
-#def index(request):
-#  route_list = Route.objects.order_by("route_name")[:5]
-#   context = {"route_list": route_list}
-#   return render(request, "routes/index.html", context)
-#
-#
+	routes=Route.objects.all()[5:]
+	return render(request, 'routes/index.html', {'routes': routes})
