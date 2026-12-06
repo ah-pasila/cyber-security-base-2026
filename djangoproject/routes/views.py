@@ -7,10 +7,14 @@ from django.http import HttpResponse
 # Create your views here.
 
 def addView(request):
-	if request.method == 'POST':
+	if request.method == 'POST' and request.session._session:
 		givenroutename = request.POST.get('givenroutename')
-		Route.objects.create(creator_id=request.user, routename=givenroutename)
-	return redirect('/')
+		givendescription = request.POST.get('givendecsription')
+		givenlength = request.POST.get('givenlength')
+		Route.objects.create(creator_id=request.user, routename=givenroutename, routedescription=givendescription, routelength=givenlength)
+		return redirect('/')
+	else:
+		return redirect('/')
 
 def homePageView(request):
 	routes=Route.objects.all()[5:]
