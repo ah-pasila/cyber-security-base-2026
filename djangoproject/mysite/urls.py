@@ -21,6 +21,6 @@ from django.contrib.auth.views import LoginView, LogoutView
 urlpatterns = [
     path('login/', LoginView.as_view(template_name='routes/login.html')),
     path('logout/', LogoutView.as_view(next_page='/')),
-    path("routes/", include("routes.urls")),
-    path('admin/', admin.site.urls),
+    path('', include('routes.urls')),
+    path('admin/', admin.site.urls)
 ]

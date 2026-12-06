@@ -1,11 +1,12 @@
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
 from .models import Route
 
 # Create your views here.
 
-
 def homePageView(request):
 	return render(request, 'routes/index.html')
+
 
 #def routeinfo(request, id):
 #    route = get_object_or_404(Route, pk=id)
