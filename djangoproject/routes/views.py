@@ -27,3 +27,11 @@ def homePageView(request):
 def routeInfoView(request, id):
 	route = get_object_or_404(Route, id=id)
 	return render(request, 'routes/routeinfo.html', {'route':route})
+
+@login_required
+def routeDeleteView(request, id):
+	route = get_object_or_404(Route, id=id)
+	if request.method == 'POST':
+		route.delete()
+		return redirect('/')
+	return render(request, 'routes/routedelete.html', {'route': route})

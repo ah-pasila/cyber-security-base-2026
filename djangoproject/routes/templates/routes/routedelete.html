@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="EN">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {background-color: lightblue;}
+    </style>
+    <title>Delete route</title>
+  </head>
+  <body>
+    <h1>Delete route</h1>
+
+<p>Do you want to delete route {{ route.routename }} ?</p>
+
+<form action = "" method ="POST">
+    {% csrf_token %}
+    <button type = "submit">Delete</button>
+</form>
+<br>
+<a href="{% url 'home' %}">Return</a>
+
+  </body>
+</html>

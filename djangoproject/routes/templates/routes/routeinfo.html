@@ -12,5 +12,9 @@
 
 <p>Name: {{ route.routename }}, Description: {{ route.routedescription }}, Length in km: {{ route.routelength }}, Added by: {{ route.creator_id }}</p>
 
+<a href="{% url 'routedelete' route.id %}">Delete route</a>
+<br>
+<a href="{% url 'home' %}">Return</a>
+
   </body>
 </html>
