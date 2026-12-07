@@ -6,6 +6,7 @@ from django.http import HttpResponse
 
 # Create your views here.
 
+@login_required
 def addView(request):
 	if request.method == 'POST' and request.session._session:
 		givenroutename = request.POST.get('givenroutename')
@@ -16,10 +17,12 @@ def addView(request):
 	else:
 		return redirect('/')
 
+@login_required
 def homePageView(request):
 	routes=Route.objects.all()
 	return render(request, 'routes/index.html', {'routes': routes})
 
+@login_required
 def routeInfoView(request):
 	routes = Route.objects.all()
 	context = {"routeinfo": routes}
