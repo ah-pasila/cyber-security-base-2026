@@ -10,12 +10,7 @@
   <body>
     <h1>Route details</h1>
 
-    <ul>
-    {% for route in routes %}
-        <li>{{ route.routename }}, {{ route.routedescription }}, {{ route.routelength }}, {{ route.creator_id }}
-        </li>
-    {% endfor %}
-    </ul>
+<p>Name: {{ route.routename }}, Description: {{ route.routedescription }}, Length in km: {{ route.routelength }}, Added by: {{ route.creator_id }}</p>
 
   </body>
 </html>

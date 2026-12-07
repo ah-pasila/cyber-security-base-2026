@@ -5,5 +5,5 @@ from .views import homePageView, addView, routeInfoView
 urlpatterns = [
     path('', homePageView, name='home'),
     path('add/', addView, name='add'),
-    path('routeinfo/', routeInfoView, name='routeinfo')
+    path('<int:id>/', routeInfoView, name='routeinfo')
 ]

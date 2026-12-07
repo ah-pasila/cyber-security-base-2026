@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from .models import Route
@@ -24,6 +24,6 @@ def homePageView(request):
 	return render(request, 'routes/index.html', {'routes': routes, 'routecount': routecount})
 
 @login_required
-def routeInfoView(request):
-	routes = Route.objects.all()
-	return render(request, 'routes/routeinfo.html', {"routes": routes})
+def routeInfoView(request, id):
+	route = get_object_or_404(Route, id=id)
+	return render(request, 'routes/routeinfo.html', {'route':route})

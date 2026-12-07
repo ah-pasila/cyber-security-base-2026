@@ -25,11 +25,11 @@
 
     <h2>Added running routes</h2>
     <div>
-    Number of added routes {{ routecount }}
+    Number of added routes {{ routecount }}, click for details
     </div>
     <ul>
     {% for route in routes %}
-        <li>{{ route.routename }}
+        <li><a href="{% url 'routeinfo' route.id %}">{{ route.routename }}</a>
         </li>
     {% endfor %}
     </ul>
