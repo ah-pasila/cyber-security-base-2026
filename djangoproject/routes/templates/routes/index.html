@@ -2,9 +2,10 @@
 <html lang="EN">
 
   <head>
-    {% load static %} 
-    <link rel="stylesheet" href="{% static 'routes/style.css' %}">
     <meta charset="utf-8" />
+    <style>
+      body {background-color: lightblue;}
+    </style>
     <title>Running routes</title>
   </head>
   <body>
@@ -18,12 +19,14 @@
       <label for="givenroutendescription">Description</label><br/>
       <textarea id="givendescription" name="givendescription" rows="4" cols="50"></textarea></br>
       <label for="givenlength">Length in km</label><br/>
-      <input type="number" name="givenlength"/><br>
+      <input type="number" min="0" name="givenlength"/><br>
       <input type="submit" value="Send"/>
     </form>
 
     <h2>Added running routes</h2>
-
+    <div>
+    Number of added routes {{ routecount }}
+    </div>
     <ul>
     {% for route in routes %}
         <li>{{ route.routename }}

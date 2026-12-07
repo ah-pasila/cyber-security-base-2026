@@ -1,19 +1,21 @@
 <!doctype html>
 <html lang="EN">
   <head>
-    {% load static %} 
-    <link rel="stylesheet" href="{% static 'routes/style.css' %}">
     <meta charset="utf-8" />
+    <style>
+      body {background-color: lightblue;}
+    </style>
     <title>Running route details</title>
   </head>
   <body>
-    <p>Route details</p>
+    <h1>Route details</h1>
 
-<td class ="routeinfo" id="routeinfo" onclick="window.location.href"="routeinfo.html"></td>
-<td>{{ route.routename }}</td>
-<td>{{ route.routedescription }}</td>
-<td>{{ route.routelength }}</td>
-<td>{{ route.creator_id }}</td>
+    <ul>
+    {% for route in routes %}
+        <li>{{ route.routename }}, {{ route.routedescription }}, {{ route.routelength }}, {{ route.creator_id }}
+        </li>
+    {% endfor %}
+    </ul>
 
   </body>
 </html>
