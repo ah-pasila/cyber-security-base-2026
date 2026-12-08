@@ -32,7 +32,10 @@ def routeInfoView(request, id):
 @login_required
 def routeDeleteView(request, id):
 	route = get_object_or_404(Route, id=id)
-	if request.method == 'POST':
+#	r = Route.objects.get(pk=id)
+	if request.method == 'POST':# and request.user.is_authenticated and r.creator_id == request.user:
 		route.delete()
 		return redirect('/')
+#	else:
+#		return redirect('/')
 	return render(request, 'routes/routedelete.html', {'route': route})
