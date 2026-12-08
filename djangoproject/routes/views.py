@@ -21,7 +21,8 @@ def addView(request):
 def homePageView(request):
 	routes=Route.objects.all()
 	routecount = routes.count()
-	return render(request, 'routes/index.html', {'routes': routes, 'routecount': routecount})
+	user=request.user
+	return render(request, 'routes/index.html', {'routes': routes, 'routecount': routecount, 'user': user})
 
 @login_required
 def routeInfoView(request, id):
