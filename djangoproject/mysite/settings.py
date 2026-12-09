@@ -48,6 +48,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+#    'django_session_timeout.middleware.SessionTimeoutMiddleware',
 ]
 
 ROOT_URLCONF = 'mysite.urls'
@@ -72,6 +73,9 @@ WSGI_APPLICATION = 'mysite.wsgi.application'
 LOGIN_URL = '/login/'
 LOGIN_REDIRECT_URL = '/'
 SESSION_COOKIE_SAMESITE = None
+
+#SESSION_EXPIRE_SECONDS = 300
+#SESSION_TIMEOUT_REDIRECT = '/login/'
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
