@@ -19,10 +19,10 @@ def addView(request):
 
 @login_required
 def homePageView(request):
-	routes=Route.objects.all().order_by('routename').values()
-	routecount = routes.count()
-#	routes = Route.objects.raw("SELECT * FROM routes_route ORDER BY routename")
-#	routecount = len(routes)
+#	routes=Route.objects.all().order_by('routename').values()
+#	routecount = routes.count()
+	routes = Route.objects.raw("SELECT * FROM routes_route ORDER BY routename")
+	routecount = len(routes)
 	user=request.user
 	return render(request, 'routes/index.html', {'routes': routes, 'routecount': routecount, 'user': user})
 	
