@@ -2,7 +2,7 @@ from django.db import models
 from django.contrib.auth.models import User
 #from encrypted_field import EncryptedField
 
-# Create your models here.https://github.com/microsoft/pylance-release/blob/main/docs/diagnostics/reportMissingImports.md
+# Create your models here.
 
 class Route(models.Model):
     creator_id = models.ForeignKey(User, on_delete=models.CASCADE)
