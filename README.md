@@ -7,4 +7,5 @@ Project contains various security issues.
 The app has two users whose info can be used for testing:
 
 username: lucy password: inthesky
+
 username: tedlasso password: moonandback
